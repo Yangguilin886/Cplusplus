@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int minMoves2(vector<int>& nums) {
+        sort(nums.begin(),nums.end());
+        int flag=0;
+        int n=nums.size();
+        if(n%2)flag=1;
+        int tmp=0;
+        if(flag)
+        {
+            tmp=nums[n/2];
+        }
+        else
+        {
+            tmp=(nums[n/2]+nums[n/2-1])/2;
+        }
+        int sum=0;
+        for(int i=0;i<n;i++)
+        {
+            sum+=abs(nums[i]-tmp);
+        }
+        return sum;
+    }
+};
